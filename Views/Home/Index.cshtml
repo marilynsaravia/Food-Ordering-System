@@ -1,0 +1,33 @@
+﻿@model List<FoodItem>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!--Hero Section-->
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 mb-4">Delicious Food, Fast Delivery</h1>
+        <p class="lead mb-4">Order your favorite meals online and enjoy quick delivery!</p>
+        <a href="#" class="btn btn-light btn-lg">Order Now <i class="bi bi-arrow-right"></i></a>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Featured Items</h2>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card food-card h-100 shadow">
+                    <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height:200px; object-fit:cover">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">@item.Description</p>
+                        <p class="card-text"><strong>$@item.Price.ToString("0.00")</strong></p>
+                        <a href="#" class="btn btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
