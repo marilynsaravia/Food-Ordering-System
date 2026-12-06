@@ -6,9 +6,24 @@
 <!--Hero Section-->
 <div class="hero-section text-center">
     <div class="container">
-        <h1 class="display-3 mb-4">Delicious Food, Fast Delivery</h1>
-        <p class="lead mb-4">Order your favorite meals online and enjoy quick delivery!</p>
-        <a href="#" class="btn btn-light btn-lg">Order Now <i class="bi bi-arrow-right"></i></a>
+        <h2 class="hero-title-light">
+            What are you <span class="accent-crimson">craving</span> today?
+        </h2>
+        <form asp-controller="Menu" asp-action="Index" method="get" class="hero-search-form">
+            <div class="input-group hero-search-group shadow-lg">
+                <span class="input-group-text bg-white border-0 ps-3 text-muted">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text"
+                       name="search"
+                       class="form-control border-0 py-3"
+                       placeholder="Search food (e.g. Burger, Pizza...)"
+                       aria-label="Busca comida" />
+                <button type="submit" class="btn btn-accent-pink px-4">
+                    Order Now <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -24,7 +39,12 @@
                         <h5 class="card-title">@item.Name</h5>
                         <p class="card-text">@item.Description</p>
                         <p class="card-text"><strong>$@item.Price.ToString("0.00")</strong></p>
-                        <a href="#" class="btn btn-primary">Add to Cart</a>
+                        <form action="/Order/AddToCart" method="get" class="d-inline">
+                            <input type="hidden" name="foodItemId" value="@item.Id" />
+                            <button type="submit" class="btn btn-primary vtn-sm">
+                                <i class="bi bi-cart-plus"></i> Add
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

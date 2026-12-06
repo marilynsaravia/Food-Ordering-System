@@ -1,31 +1,175 @@
+
 html {
-  font-size: 14px;
+    font-size: 12px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #fdf6f5;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: #ea044e;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    z-index: 1030;
+}
+
+.navbar-custom .navbar-brand {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: bold;
+    font-size: 1.75rem;
+    color: #fff;
+}    
+
+.navbar-custom .nav-link {
+    color: #f8fafc;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}    
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.14);
+}        
+
+.navbar-custom .btn-register-pill {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}    
+
+.navbar-custom .btn-register-pill:hover {
+    background-color: #f47296;
+    border-color: #f47296;
+    color: #18181b;
+}        
+
+ .navbar-custom .cart-badge {
+    position: absolute;
+    top: 0px;
+    right: -4px;
+    background-color: #f47296;
+    color: #fff;
+    border-radius: 50%;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+ }   
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)), url('/images/hero-bg.jpg') no-repeat center center;
+    background-size: cover;
+    color: #1f1212;
+    padding: 155px 0 135px;
+    margin-top: -66px;
+}
+
+.hero-search-box {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.hero-title-light {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    line-height: 1.15;
+    color: #1f1212;
+    margin-bottom: 2.5rem;
+}
+
+.hero-title-light .accent-crimson {
+    color: #ea044e;
+}   
+
+.hero-search-group {
+    background-color: #ffffff;
+    border-radius: 999px !important;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.hero-search-group .form-control {
+    border-radius: 999px;
+}
+
+.hero-search-group .form-control:focus {
+    box-shadow: none;
+}            
+
+.btn-accent-pink {
+    background-color: #ea044e;
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px !important;
+    padding: 0.65rem 1.5rem;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    margin-left: 10px;
+}
+
+.btn-accent-pink:hover {
+    background-color: #f47296;
+    color: #fff;
+    transform: translateY(-1px);
+}    
+
+.section-title-brush {
+    font-family: 'Caveat Brush', cursive;
+    font-size: 2.6rem;
+    color: #1f1212;
+}
+
+.food-card {
+    transition: transform 0.3s;
+}
+
+    
+.food-card:hover {
+    transform: translateY(-5px);
 }

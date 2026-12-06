@@ -31,7 +31,9 @@
                         <p class="card-text text-muted small">@item.Description</p>
                         <div class="d-flex justify-content-between align-content-center mt-3">
                             <span class="h5 nb-0 text-primary">$@item.Price</span>
-                            <i class="bi bi-cart-plus"></i>Add
+                            <a href="/Order/AddToCart?foodItemId=@item.Id" class="btn btn-primary">
+                                <i class="bi bi-cart-plus"></i>Add to Cart
+                            </a>
                         </div>
                     </div>
                 </div>
