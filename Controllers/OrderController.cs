@@ -34,12 +34,9 @@ namespace FoodOrderingSystem.Controllers
                 });
             }
             SaveCart(cart);
-            return RedirectToAction("#");
+            return RedirectToAction("Cart");
         }
-        public IActionResult Index()
-        {
-            return View();
-        }
+        
         private List<CartItem> GetCart()
         {
             var cartJson = HttpContext.Session.GetString("Cart");
@@ -51,6 +48,15 @@ namespace FoodOrderingSystem.Controllers
         {
             HttpContext.Session.SetString("Cart", JsonConvert.SerializeObject(cart));
         }
+
+        public IActionResult Cart()
+        {
+            var cart = GetCart();
+
+            ViewBag.Total = cart.Sum(c => c.Price * c.Quantity);
+            return View(cart);
+        }
+
     }
 
     public class CartItem
