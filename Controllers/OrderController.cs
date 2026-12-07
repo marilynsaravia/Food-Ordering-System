@@ -57,7 +57,33 @@ namespace FoodOrderingSystem.Controllers
             return View(cart);
         }
 
+        public IActionResult UpdateQuantity(int foodItemId, int quantity)
+        {
+            var cart = GetCart();
+            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+
+            if(item != null && quantity > 0)
+            {
+                item.Quantity = quantity;
+                SaveCart(cart);
+            }
+            return RedirectToAction("Cart");
+        }
+
+        public IActionResult RemoveFromCart(int foodItemId)
+        {
+            var cart = GetCart();
+            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+
+            if(item != null)
+            {
+                cart.Remove(item);
+                SaveCart(cart);
+            }
+            return RedirectToAction("Cart");
+        }
     }
+
 
     public class CartItem
     {

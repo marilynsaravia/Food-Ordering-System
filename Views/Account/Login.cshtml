@@ -1,0 +1,62 @@
+﻿@model FoodOrderingSystem.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 d-flex justify-content-center">
+            <div class="card login-card w-100 shadow border-0 bg-white">
+                <div class="login-banner">
+                    <img src="~/images/login-banner.png" alt="Food login banner" />
+                </div>
+                <div class="card-body px-4 py-3">
+                    <h5 class="fw-bold mb-3 text-center" style="color: #18181b;">Sign in to your account</h5>
+
+                    <div class="login-form-inner">
+                        <form asp-action="Login" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2 text-center"></div>
+
+                            <div class="mb-2">
+                                <input asp-for="Username"
+                                       class="form-control login-input"
+                                       placeholder="Username"
+                                       autocomplete="username" />
+                                <span asp-validation-for="Username" class="text-danger small d-block mt-1"></span>
+                            </div>
+
+                            <div class="mb-2">
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control login-input"
+                                       placeholder="Password"
+                                       autocomplete="current-password" />
+                                <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input asp-for="RememberMe" class="form-check-input" />
+                                    <label asp-for="RememberMe" class="form-check-label text-xs">Remember me</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn login-submit-btn w-100">
+                                Login
+                            </button>
+                        </form>
+                    </div>
+
+                    <hr class="my-3" />
+
+                    <p class="text-muted text-xs mb-0 text-center">
+                        Don't have an account?
+                        <a asp-controller="Account" asp-action="Register" class="fw-semibold text-decoration-none" style="color: #ea044e;">
+                            Register
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
