@@ -60,5 +60,57 @@ namespace FoodOrderingSystem.Controllers
             ModelState.AddModelError("", "Invalid username or password");
             return View(model);
         }
+
+        [HttpGet]
+        public IActionResult Profile()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login");
+            }
+            var user = context.Users.FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                return RedirectToAction("Login");
+            }
+            var model = new ProfileViewModel
+            {
+                Id = user.Id,
+                Username = user.Username,
+                Email = user.Email,
+                FullName = user.FullName,
+                Address = user.Address,
+                Phone = user.Phone
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult Profile(ProfileViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var userId = HttpContext.Session.GetInt32("UserId");
+                var user = context.Users.FirstOrDefault(u => u.Id == userId);
+                if (user != null)
+                {
+                    if(context.Users.Any(u => u.Email == model.Email && u.Id != userId))
+                    {
+                        ModelState.AddModelError("Email", "Email is already in use.");
+                        return View(model);
+                    }
+
+                    user.Email = model.Email;
+                    user.FullName = model.FullName;
+                    user.Address = model.Address;
+                    user.Phone = model.Phone;
+                    context.SaveChanges();
+                    TempData["Success"] = "Profile updated successfully.";
+                    return RedirectToAction("Profile");
+                }
+            }
+            return View(model);
+        }   
     }
 }
