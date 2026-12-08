@@ -12,7 +12,6 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
     font-family: "Plus Jakarta Sans", sans-serif;
     background-color: #fdf6f5;
 }
@@ -259,3 +258,49 @@ body {
     max-width: 280px;
     margin: 0 auto;
 }
+
+.app-footer a,
+.app-footer .footer-link,
+.app-footer .footer-social-link {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+    .app-footer .footer-link:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+    }
+
+    .app-footer .footer-social-link:hover {
+        opacity: 0.8;
+        transform: translateY(-2px);
+    }
+
+.app-footer {
+    background-color: #ea044e;
+}
+
+.footer-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+    .footer-link:hover {
+        color: #ffffff;
+        opacity: 0.8;
+        text-decoration: underline;
+    }
+
+.footer-social-link {
+    color: #ffffff;
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+    .footer-social-link:hover {
+        color: #ffffff;
+        opacity: 0.8;
+        transform: translateY(-2px);
+    }
