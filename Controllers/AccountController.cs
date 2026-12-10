@@ -54,7 +54,7 @@ namespace FoodOrderingSystem.Controllers
                 HttpContext.Session.SetInt32("UserId", user.Id);
                 HttpContext.Session.SetString("Username", user.Username);
                 HttpContext.Session.SetString("IsAdmin", user.IsAdmin.ToString());
-                
+
                 return RedirectToAction("Index", "Home");
             }
             ModelState.AddModelError("", "Invalid username or password");
@@ -95,7 +95,7 @@ namespace FoodOrderingSystem.Controllers
                 var user = context.Users.FirstOrDefault(u => u.Id == userId);
                 if (user != null)
                 {
-                    if(context.Users.Any(u => u.Email == model.Email && u.Id != userId))
+                    if (context.Users.Any(u => u.Email == model.Email && u.Id != userId))
                     {
                         ModelState.AddModelError("Email", "Email is already in use.");
                         return View(model);
@@ -111,6 +111,51 @@ namespace FoodOrderingSystem.Controllers
                 }
             }
             return View(model);
-        }   
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteAccount()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var user = context.Users.FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login", "Account");
+            }
+
+            var hasPendingOrders = context.Orders
+                .Any(o => o.UserId == userId && o.Status == "Pending");
+
+            if (hasPendingOrders)
+            {
+                TempData["Error"] = "You cannot delete your account while you have pending orders.";
+                return RedirectToAction("Profile");
+            }
+
+            var userOrders = context.Orders
+                .Where(o => o.UserId == userId)
+                .ToList();
+
+            context.Orders.RemoveRange(userOrders);
+            context.Users.Remove(user);
+            context.SaveChanges();
+
+            HttpContext.Session.Clear();
+            TempData["Success"] = "Your account has been deleted successfully.";
+            return RedirectToAction("Index", "Home");
+        }
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Index", "Home");
+        }
+
     }
 }

@@ -6,7 +6,6 @@
 <div class="container my-4">
     <div class="row justify-content-center g-4">
 
-        <!-- Tarjeta lateral de resumen del usuario -->
         <div class="col-12 col-md-4">
             <div class="card profile-card shadow border-0 bg-white text-center overflow-hidden">
                 <div class="profile-cover"></div>
@@ -26,7 +25,6 @@
             </div>
         </div>
 
-        <!-- Tarjeta principal de edición de datos -->
         <div class="col-12 col-md-8 col-lg-7">
             <div class="card profile-card shadow border-0 bg-white overflow-hidden">
                 <div class="profile-card-header px-4 py-3 text-white d-flex align-items-center gap-2">
@@ -92,8 +90,8 @@
                                 <i class="bi bi-save me-1"></i> Save Changes
                             </button>
 
-                            <button type="button" class="btn profile-delete-btn" title="Delete Account" aria-label="Delete Account">
-                                <i class="bi bi-trash"></i>
+                            <button type="button" class="btn profile-delete-btn" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                                <i class="bi bi-trash me-1"></i> Delete Account
                             </button>
                         </div>
                     </form>
@@ -101,5 +99,29 @@
             </div>
         </div>
 
+    </div>
+</div>
+
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header text-white" style="background-color: #ea044e;">
+                <h5 class="modal-title fw-bold text-sm" id="deleteAccountModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Account
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-sm">
+                <p class="text-danger fw-bold mb-2">Warning:</p>
+                <p class="mb-2">Are you sure you want to delete your account? This action cannot be undone.</p>
+                <p class="text-muted text-xs mb-0">All your data including orders and personal information will be permanently removed.</p>
+            </div>
+            <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+                <button type="button" class="btn btn-light text-sm fw-semibold rounded-3" data-bs-dismiss="modal">Cancel</button>
+                <form asp-action="DeleteAccount" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger text-sm fw-semibold rounded-3">Yes, Delete my Account</button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
