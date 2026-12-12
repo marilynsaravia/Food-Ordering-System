@@ -157,5 +157,49 @@ namespace FoodOrderingSystem.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        [HttpGet]
+        public IActionResult ChangePassword()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ChangePassword(ChangePasswordViewModel model)
+        {
+            
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            if (ModelState.IsValid)
+            {
+                var user = context.Users.Find(userId);
+                if(user == null)
+                {
+                    return RedirectToAction("Login");
+                }
+                if (user.Password != model.CurrentPassword)
+                {
+                    ModelState.AddModelError("CurrentPassword", "Current password is incorrect.");
+                    return View(model);
+                }
+
+                user.Password = model.NewPassword;
+                context.SaveChanges();
+                
+                TempData["Success"] = "Password changed successfully.";
+                return RedirectToAction("Profile");
+            }
+            return View(model);
+        }
     }
 }
