@@ -362,3 +362,60 @@ body {
     background-color: #dc3545;
     color: #ffffff;
 }
+
+/* Craving Section */
+.foodery-craving-section {
+    background-color: #f8f9fa;
+    border-top: 1px solid rgba(234, 4, 78, 0.08);
+}
+
+.foodery-craving-title {
+    color: #18181b;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.2;
+}
+
+.foodery-craving-text {
+    color: #3f3f46;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.foodery-craving-visual {
+    min-height: 300px;
+    padding: 1.5rem 0;
+}
+
+
+.foodery-plate-img {
+    position: relative;
+    z-index: 1;
+    object-fit: cover;
+   
+}
+
+.foodery-plate-main {
+    width: 210px;
+    height: 210px;
+    transform: translate(-18px, -18px);
+}
+
+.foodery-plate-secondary {
+    width: 190px;
+    height: 190px;
+    transform: translate(-28px, 42px);
+}
+
+@media (max-width: 575.98px) {
+    .foodery-plate-main {
+        width: 155px;
+        height: 155px;
+        transform: translate(0, -10px);
+    }
+
+    .foodery-plate-secondary {
+        width: 145px;
+        height: 145px;
+        transform: translate(-16px, 28px);
+    }
+}
