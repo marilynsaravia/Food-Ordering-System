@@ -480,3 +480,59 @@ body {
         padding-top: 0.5rem !important;
     }
 }
+
+/* My Orders */
+
+.foodery-accent-icon {
+    color: #ea044e;
+}
+
+.foodery-link-accent {
+    color: #ea044e;
+}
+
+    .foodery-link-accent:hover {
+        color: #c80342;
+    }
+
+.foodery-btn-primary {
+    background-color: #ea044e;
+    border: 1.5px solid #ea044e;
+    color: #ffffff;
+    border-radius: 20px;
+}
+
+    .foodery-btn-primary:hover,
+    .foodery-btn-primary:focus {
+        background-color: #c80342;
+        border-color: #c80342;
+        color: #ffffff;
+    }
+
+.foodery-btn-outline {
+    background-color: transparent;
+    border: 1.5px solid #ea044e;
+    color: #ea044e;
+    border-radius: 20px;
+}
+
+    .foodery-btn-outline:hover,
+    .foodery-btn-outline:focus {
+        background-color: #ea044e;
+        border-color: #ea044e;
+        color: #ffffff;
+    }
+
+.foodery-empty-orders {
+    background-color: rgba(244, 114, 150, 0.14);
+    border-radius: 20px;
+}
+
+.foodery-order-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.foodery-order-total {
+    color: #ea044e;
+}

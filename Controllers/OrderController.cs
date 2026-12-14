@@ -1,5 +1,6 @@
 ﻿using FoodOrderingSystem.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 namespace FoodOrderingSystem.Controllers
@@ -114,6 +115,22 @@ namespace FoodOrderingSystem.Controllers
             ViewBag.OrderId = orderId;
             return View();
             
+        }
+
+        public IActionResult MyOrders()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            var orders = _context.Orders
+                .Include(o => o.OrderItems) // Using Include to load OrderItems 
+                .ThenInclude(oi => oi.FoodItem) // Using ThenInclude to load FoodItem for each OrderItem. ¡OMG CRUCIAL POIN!
+                .Where(o => o.UserId == userId.Value)
+                .OrderByDescending(o => o.OrderDate)
+                .ToList();
+            return View(orders);
         }
 
         public IActionResult UpdateQuantity(int foodItemId, int quantity)
