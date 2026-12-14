@@ -117,20 +117,60 @@ namespace FoodOrderingSystem.Controllers
             
         }
 
-        public IActionResult MyOrders()
+        public IActionResult MyOrders(string status, string sortOrder, DateTime? fromDate, DateTime? toDate)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
             if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
+
+            ViewBag.StatusList = new List<string>
+            {
+                "Pending",
+                "Confirmed",
+                "Preparing",
+                "OutForDelivery",
+                "Delivered",
+                "Cancelled"
+            };
+
             var orders = _context.Orders
                 .Include(o => o.OrderItems) // Using Include to load OrderItems 
-                .ThenInclude(oi => oi.FoodItem) // Using ThenInclude to load FoodItem for each OrderItem. ¡OMG CRUCIAL POIN!
+                .ThenInclude(oi => oi.FoodItem) // Using ThenInclude to load FoodItem for each OrderItem. ¡OMG CRUCIAL POINT!
                 .Where(o => o.UserId == userId.Value)
                 .OrderByDescending(o => o.OrderDate)
-                .ToList();
-            return View(orders);
+                .AsQueryable();
+
+
+            if(!string.IsNullOrEmpty(status) && status != "All")
+            {
+                orders = orders.Where(o => o.Status == status);
+                ViewBag.CurrentStatus = status;
+            }
+
+            if(fromDate.HasValue)
+            {
+                orders = orders.Where(o => o.OrderDate >= fromDate.Value);
+                ViewBag.FromDate = fromDate.Value.ToString("yyyy-MM-dd");
+
+            }
+            if(toDate.HasValue)
+            {
+                orders = orders.Where(o => o.OrderDate <= toDate.Value.AddDays(1));
+                ViewBag.ToDate = toDate.Value.ToString("yyyy-MM-dd");
+            }
+
+            ViewBag.CurrentSort = sortOrder;
+            orders = sortOrder switch
+            {
+                "date_asc" => orders.OrderBy(o => o.OrderDate),
+                "total_desc" => orders.OrderByDescending(o => o.TotalAmount),
+                "total_asc" => orders.OrderBy(o => o.TotalAmount),
+                _ => orders.OrderByDescending(o => o.OrderDate) // Default: newwest first
+            };
+
+            return View(orders.ToList());
         }
 
         public IActionResult UpdateQuantity(int foodItemId, int quantity)

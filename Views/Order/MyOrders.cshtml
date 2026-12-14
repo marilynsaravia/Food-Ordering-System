@@ -2,6 +2,13 @@
 
 @{
     ViewData["Title"] = "My Orders";
+    var statusList = ViewBag.StatusList as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var currentStatus = ViewBag.CurrentStatus as string;
+    var currentSort = ViewBag.CurrentSort as string;
+    var hasActiveFilter = (!string.IsNullOrEmpty(currentStatus) && currentStatus != "All")
+                          || ViewBag.FromDate != null
+                          || ViewBag.ToDate != null
+                          || !string.IsNullOrEmpty(currentSort);
 }
 
 <div class="container my-5 foodery-orders-page">
@@ -12,6 +19,65 @@
         <a asp-controller="Menu" asp-action="Index" class="btn btn-sm px-3 py-2 fw-semibold foodery-btn-primary">
             <i class="bi bi-plus-lg me-1"></i>New Order
         </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show foodery-alert" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Filter Section -->
+    <div class="card border-0 shadow-sm mb-4 foodery-filter-card">
+        <div class="card-body p-4">
+            <form method="get" asp-action="MyOrders" class="row g-3 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold small text-muted">Status</label>
+                    <select name="status"
+                            class="form-select foodery-input"
+                            asp-items="@(new SelectList(statusList, currentStatus))">
+                        <option value="All">All Status</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label class="form-label fw-semibold small text-muted">From Date</label>
+                    <input type="date" name="fromDate" class="form-control foodery-input" value="@ViewBag.FromDate" />
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label class="form-label fw-semibold small text-muted">To Date</label>
+                    <input type="date" name="toDate" class="form-control foodery-input" value="@ViewBag.ToDate" />
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold small text-muted">Sort By</label>
+                    <select name="sortOrder" class="form-select foodery-input">
+                        <option value="">Newest First</option>
+                        <option value="date_asc" selected="@(currentSort == "date_asc")">Oldest First</option>
+                        <option value="total_desc" selected="@(currentSort == "total_desc")">Highest Amount</option>
+                        <option value="total_asc" selected="@(currentSort == "total_asc")">Lowest Amount</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <button type="submit" class="btn w-100 py-2 fw-semibold foodery-btn-primary">
+                        <i class="bi bi-funnel me-1"></i>Filter
+                    </button>
+                </div>
+            </form>
+
+            @if (hasActiveFilter)
+            {
+                <div class="mt-3">
+                    <a asp-action="MyOrders" class="btn btn-sm px-3 py-1 fw-semibold foodery-btn-clear">
+                        <i class="bi bi-x-circle me-1"></i>Clear Filters
+                    </a>
+                </div>
+            }
+        </div>
     </div>
 
     @if (Model == null || !Model.Any())
