@@ -1,0 +1,203 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = $"Track Order #{Model.Id}";
+
+    var statusBadgeClass = Model.Status switch
+    {
+        "Pending" => "badge bg-warning text-dark",
+        "Confirmed" => "badge bg-primary",
+        "Preparing" => "badge bg-info text-dark",
+        "OutForDelivery" => "badge bg-secondary",
+        "Delivered" => "badge bg-success",
+        "Cancelled" => "badge bg-danger",
+        _ => "badge bg-light text-dark"
+    };
+
+    var statusHeaderLabel = Model.Status == "OutForDelivery" ? "Out for Delivery" : Model.Status;
+}
+
+<div class="container my-5 foodery-track-page">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm foodery-track-card">
+                <div class="card-header px-4 py-3 d-flex justify-content-between align-items-center foodery-track-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-geo-alt-fill fs-5 text-white"></i>
+                        <h4 class="mb-0 fw-bold text-white">Order #@Model.Id</h4>
+                    </div>
+                    <span class="@statusBadgeClass rounded-pill px-3 py-2 fw-semibold">
+                        @statusHeaderLabel
+                    </span>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <!-- Progress Tracker -->
+                    <div class="foodery-progress-tracker mb-4">
+                        @{
+                            var statuses = new[] { "Pending", "Confirmed", "Preparing", "OutForDelivery", "Delivered" };
+                            var currentIndex = Array.IndexOf(statuses, Model.Status);
+                            var progressPercent = currentIndex > 0 ? currentIndex * 25 : 0;
+
+                            if (Model.Status == "Cancelled")
+                            {
+                                <div class="alert border-0 text-center p-4 foodery-cancelled-box">
+                                    <i class="bi bi-x-octagon-fill display-4 text-danger"></i>
+                                    <h4 class="mt-2 fw-bold text-danger">Order Cancelled</h4>
+                                    <p class="mb-0 text-muted">This order has been cancelled.</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex justify-content-between position-relative text-center my-2">
+                                    <div class="progress position-absolute w-100 foodery-tracker-line">
+                                        <div class="progress-bar foodery-tracker-fill"
+                                             role="progressbar"
+                                             style="width: @(progressPercent)%"></div>
+                                    </div>
+
+                                    @for (int i = 0; i < statuses.Length; i++)
+                                    {
+                                        var isActive = i <= currentIndex;
+                                        var isCurrent = i == currentIndex;
+
+                                        var icon = statuses[i] switch
+                                        {
+                                            "Pending" => "clock",
+                                            "Confirmed" => "check-circle",
+                                            "Preparing" => "fire",
+                                            "OutForDelivery" => "truck",
+                                            "Delivered" => "box-seam",
+                                            _ => "circle"
+                                        };
+
+                                        var stepLabel = statuses[i] == "OutForDelivery" ? "Out for Delivery" : statuses[i];
+
+                                        <div class="position-relative foodery-step-item">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 foodery-step-circle @(isActive ? "is-active" : "")">
+                                                <i class="bi bi-@icon fs-5"></i>
+                                            </div>
+                                            <small class="d-block @(isActive ? "fw-bold foodery-step-label-active" : "text-muted")">
+                                                @stepLabel
+                                            </small>
+                                            @if (isCurrent && Model.Status != "Delivered")
+                                            {
+                                                <span class="badge rounded-pill mt-1 foodery-current-badge">Current</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <!-- Order Details -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-6">
+                            <div class="p-3 h-100 foodery-info-box">
+                                <small class="text-muted fw-semibold d-block mb-1">
+                                    <i class="bi bi-calendar-event me-1 foodery-accent-icon"></i>Order Date
+                                </small>
+                                <span class="fw-semibold text-dark">
+                                    @Model.OrderDate.ToString("MMMM dd, yyyy 'at' HH:mm")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="p-3 h-100 foodery-info-box">
+                                <small class="text-muted fw-semibold d-block mb-1">
+                                    <i class="bi bi-stopwatch me-1 foodery-accent-icon"></i>Estimated Delivery
+                                </small>
+                                @if (Model.Status == "Delivered")
+                                {
+                                    <span class="fw-semibold text-success">
+                                        Delivered on @Model.OrderDate.AddHours(1).ToString("MMM dd, HH:mm")
+                                    </span>
+                                }
+                                else if (Model.Status == "Cancelled")
+                                {
+                                    <span class="fw-semibold text-danger">Order Cancelled</span>
+                                }
+                                else
+                                {
+                                    <span class="fw-semibold text-dark">30-45 minutes</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="p-3 h-100 foodery-info-box">
+                                <small class="text-muted fw-semibold d-block mb-1">
+                                    <i class="bi bi-house-door me-1 foodery-accent-icon"></i>Delivery Address
+                                </small>
+                                <span class="fw-semibold text-dark">@Model.DeliveryAddress</span>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="p-3 h-100 foodery-info-box">
+                                <small class="text-muted fw-semibold d-block mb-1">
+                                    <i class="bi bi-telephone me-1 foodery-accent-icon"></i>Contact Number
+                                </small>
+                                <span class="fw-semibold text-dark">@Model.PhoneNumber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Items -->
+                    <h6 class="fw-bold text-dark mb-3">
+                        <i class="bi bi-bag me-2 foodery-accent-icon"></i>Order Items
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0 foodery-items-table">
+                            <tbody>
+                                @foreach (var item in Model.OrderItems)
+                                {
+                                    <tr>
+                                        <td class="ps-0" style="width: 60px;">
+                                            @if (!string.IsNullOrEmpty(item.FoodItem?.ImageUrl))
+                                            {
+                                                <img src="@item.FoodItem.ImageUrl"
+                                                     alt="@item.FoodItem?.Name"
+                                                     class="foodery-item-thumb" />
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center foodery-item-thumb-placeholder">
+                                                    <i class="bi bi-egg-fried text-muted"></i>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td class="fw-semibold text-dark">@(item.FoodItem?.Name ?? "Food Item")</td>
+                                        <td class="text-muted">x @item.Quantity</td>
+                                        <td class="text-end pe-0 fw-semibold text-dark">
+                                            $@((item.Quantity * item.UnitPrice).ToString("F2"))
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="foodery-total-row">
+                                    <td colspan="3" class="text-end border-0 pt-3 fw-bold text-dark">Total:</td>
+                                    <td class="text-end border-0 pt-3 pe-0 fw-bold fs-5 foodery-order-total">
+                                        $@Model.TotalAmount.ToString("F2")
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+                        <a asp-controller="Order" asp-action="MyOrders" class="btn px-4 py-2 fw-semibold foodery-btn-outline">
+                            <i class="bi bi-arrow-left me-1"></i>Back to My Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

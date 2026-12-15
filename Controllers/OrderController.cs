@@ -110,6 +110,31 @@ namespace FoodOrderingSystem.Controllers
             return RedirectToAction("OrderConfirmation", new { orderId = order.Id });
         }
 
+        public IActionResult UpdateQuantity(int foodItemId, int quantity)
+        {
+            var cart = GetCart();
+            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+
+            if (item != null && quantity > 0)
+            {
+                item.Quantity = quantity;
+                SaveCart(cart);
+            }
+            return RedirectToAction("Cart");
+        }
+
+        public IActionResult RemoveFromCart(int foodItemId)
+        {
+            var cart = GetCart();
+            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+
+            if (item != null)
+            {
+                cart.Remove(item);
+                SaveCart(cart);
+            }
+            return RedirectToAction("Cart");
+        }
         public IActionResult OrderConfirmation(int orderId)
         {
             ViewBag.OrderId = orderId;
@@ -173,31 +198,27 @@ namespace FoodOrderingSystem.Controllers
             return View(orders.ToList());
         }
 
-        public IActionResult UpdateQuantity(int foodItemId, int quantity)
+        public IActionResult TrackOrder(int id)
         {
-            var cart = GetCart();
-            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
-
-            if(item != null && quantity > 0)
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if(userId == null)
             {
-                item.Quantity = quantity;
-                SaveCart(cart);
+                return RedirectToAction("Login", "Account");
             }
-            return RedirectToAction("Cart");
-        }
 
-        public IActionResult RemoveFromCart(int foodItemId)
-        {
-            var cart = GetCart();
-            var item = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+            var order = _context.Orders
+                .Include(o => o.OrderItems)
+                .ThenInclude(oi => oi.FoodItem)
+                .FirstOrDefault(o => o.Id == id && o.UserId == userId);
 
-            if(item != null)
+            if(order == null)
             {
-                cart.Remove(item);
-                SaveCart(cart);
+                return NotFound();
             }
-            return RedirectToAction("Cart");
+
+            return View(order);
         }
+        
     }
 
 

@@ -536,3 +536,87 @@ body {
 .foodery-order-total {
     color: #ea044e;
 }
+
+/*Track Order*/
+
+.foodery-track-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.foodery-track-header {
+    background-color: #ea044e;
+    border-bottom: none;
+}
+
+.foodery-tracker-line {
+    height: 5px;
+    top: 21px;
+    z-index: 0;
+    background-color: #f3e4e9;
+    border-radius: 20px;
+}
+
+.foodery-tracker-fill {
+    background-color: #ea044e;
+    transition: width 0.35s ease;
+}
+
+.foodery-step-item {
+    z-index: 1;
+    width: 20%;
+}
+
+.foodery-step-circle {
+    width: 46px;
+    height: 46px;
+    background-color: #ffffff;
+    color: #9ca3af;
+    border: 3px solid #e4e4e7;
+    transition: all 0.25s ease;
+}
+
+    .foodery-step-circle.is-active {
+        background-color: #ea044e;
+        color: #ffffff;
+        border-color: #f47296;
+        box-shadow: 0 4px 12px rgba(234, 4, 78, 0.28);
+    }
+
+.foodery-step-label-active {
+    color: #ea044e;
+}
+
+.foodery-current-badge {
+    background-color: rgba(244, 114, 150, 0.2);
+    color: #ea044e;
+    border: 1px solid #f47296;
+    font-weight: 600;
+}
+
+.foodery-cancelled-box {
+    background-color: #fff5f7;
+    border-radius: 20px;
+}
+
+.foodery-info-box {
+    background-color: #fff8fa;
+    border: 1px solid rgba(244, 114, 150, 0.28);
+    border-radius: 20px;
+}
+
+.foodery-item-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(244, 114, 150, 0.3);
+}
+
+.foodery-item-thumb-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: #fff8fa;
+    border: 1px solid rgba(244, 114, 150, 0.3);
+}
