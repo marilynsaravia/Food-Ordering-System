@@ -620,3 +620,20 @@ body {
     background-color: #fff8fa;
     border: 1px solid rgba(244, 114, 150, 0.3);
 }
+
+/* Cancel Order */
+
+.foodery-btn-cancel {
+    background-color: #ffffff;
+    border: 1.5px solid #dc3545;
+    color: #dc3545;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+    .foodery-btn-cancel:hover,
+    .foodery-btn-cancel:focus {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: #ffffff;
+    }

@@ -10,14 +10,14 @@ namespace FoodOrderingSystem.Controllers
         private readonly ApplicationDbContext _context;
         public OrderController(ApplicationDbContext context)
         {
-            _context = context;   
+            _context = context;
         }
 
         public IActionResult AddToCart(int foodItemId, int quantity = 1)
         {
             var cart = GetCart();
             var existingItem = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
-            
+
             if (existingItem != null)
             {
                 existingItem.Quantity += quantity;
@@ -37,11 +37,11 @@ namespace FoodOrderingSystem.Controllers
             SaveCart(cart);
             return RedirectToAction("Cart");
         }
-        
+
         private List<CartItem> GetCart()
         {
             var cartJson = HttpContext.Session.GetString("Cart");
-            return cartJson == null ? 
+            return cartJson == null ?
                 new List<CartItem>() :
                 JsonConvert.DeserializeObject<List<CartItem>>(cartJson);
         }
@@ -62,14 +62,14 @@ namespace FoodOrderingSystem.Controllers
         public IActionResult Checkout()
         {
             var userId = HttpContext.Session.GetInt32("UserId");
-            if(userId == null)
+            if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
 
             var cart = GetCart();
-    
-            if(!cart.Any()) return RedirectToAction("Index", "Menu");
+
+            if (!cart.Any()) return RedirectToAction("Index", "Menu");
 
             ViewBag.Total = cart.Sum(c => c.Price * c.Quantity);
             return View();
@@ -85,7 +85,7 @@ namespace FoodOrderingSystem.Controllers
             {
                 return RedirectToAction("Login", "Account");
             }
-            
+
             if (!cart.Any()) return RedirectToAction("Index", "Menu");
             var order = new Order
             {
@@ -105,7 +105,7 @@ namespace FoodOrderingSystem.Controllers
             };
             _context.Orders.Add(order);
             _context.SaveChanges();
-            
+
             HttpContext.Session.Remove("Cart");
             return RedirectToAction("OrderConfirmation", new { orderId = order.Id });
         }
@@ -139,7 +139,7 @@ namespace FoodOrderingSystem.Controllers
         {
             ViewBag.OrderId = orderId;
             return View();
-            
+
         }
 
         public IActionResult MyOrders(string status, string sortOrder, DateTime? fromDate, DateTime? toDate)
@@ -168,19 +168,19 @@ namespace FoodOrderingSystem.Controllers
                 .AsQueryable();
 
 
-            if(!string.IsNullOrEmpty(status) && status != "All")
+            if (!string.IsNullOrEmpty(status) && status != "All")
             {
                 orders = orders.Where(o => o.Status == status);
                 ViewBag.CurrentStatus = status;
             }
 
-            if(fromDate.HasValue)
+            if (fromDate.HasValue)
             {
                 orders = orders.Where(o => o.OrderDate >= fromDate.Value);
                 ViewBag.FromDate = fromDate.Value.ToString("yyyy-MM-dd");
 
             }
-            if(toDate.HasValue)
+            if (toDate.HasValue)
             {
                 orders = orders.Where(o => o.OrderDate <= toDate.Value.AddDays(1));
                 ViewBag.ToDate = toDate.Value.ToString("yyyy-MM-dd");
@@ -201,7 +201,7 @@ namespace FoodOrderingSystem.Controllers
         public IActionResult TrackOrder(int id)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
-            if(userId == null)
+            if (userId == null)
             {
                 return RedirectToAction("Login", "Account");
             }
@@ -211,16 +211,41 @@ namespace FoodOrderingSystem.Controllers
                 .ThenInclude(oi => oi.FoodItem)
                 .FirstOrDefault(o => o.Id == id && o.UserId == userId);
 
-            if(order == null)
+            if (order == null)
             {
                 return NotFound();
             }
 
             return View(order);
         }
-        
-    }
 
+        [HttpPost]
+        public IActionResult CancelMyOrder(int orderId)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            var order = _context.Orders.FirstOrDefault(o => o.Id == orderId && o.UserId == userId);
+
+            if (order == null)
+            {
+                return NotFound();
+            }
+            if (order.Status != "Pending" && order.Status != "Confirmed")
+            {
+                TempData["Error"] = "Order cannot be cancelled at this stage!";
+                return RedirectToAction("TrackOrder", new { id = orderId });
+            }
+            order.Status = "Cancelled";
+            _context.SaveChanges();
+
+            TempData["Success"] = "Order cancelled successfully!";
+            return RedirectToAction("MyOrders");
+
+        }
+    }
 
     public class CartItem
     {

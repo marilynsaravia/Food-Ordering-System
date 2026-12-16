@@ -158,10 +158,22 @@
                                     }
                                 </ul>
                             </div>
-                            <div clsas="mt-auto pt-2 text-end">
-                                <a href="/Order/TrackOrder/@order.Id" class="btn btn-sm px-3 py-2 fw-semibold foodery-btn-outline">
-                                     <i class="bi bi-geo-alt"></i>Track Order
-                                </a>    
+                            <div class="mt-auto pt-3 d-flex justify-content-end align-items-center gap-2 flex-wrap">
+                                @if (order.Status == "Pending" || order.Status == "Confirmed")
+                                {
+                                    <form asp-action="CancelMyOrder" method="post" class="m-0"
+                                          onsubmit="return confirm('Are you sure you want to cancel this order?');">
+                                        <input type="hidden" name="orderId" value="@order.Id" />
+                                        <button type="submit" class="btn btn-sm px-3 py-2 fw-semibold foodery-btn-cancel">
+                                            <i class="bi bi-x-circle me-1"></i>Cancel Order
+                                        </button>
+                                    </form>
+                                }
+
+                                <a asp-controller="Order" asp-action="TrackOrder" asp-route-id="@order.Id"
+                                   class="btn btn-sm px-3 py-2 fw-semibold foodery-btn-outline">
+                                    <i class="bi bi-geo-alt me-1"></i>Track Order
+                                </a>
                             </div>
                         </div>
                     </div>
