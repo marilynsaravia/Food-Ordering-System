@@ -29,6 +29,13 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/Menu">Menu</a>
                 </li>
+                @if(Context.Session.GetString("IsAdmin") == "True")
+                {
+                   <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Dashboard">Dashboard</a>
+                   </li>         
+                }
+                
             </ul>
             <ul class="navbar-nav align-items-center gap-2">
                 <li class="nav-item">
