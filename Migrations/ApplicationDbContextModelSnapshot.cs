@@ -34,6 +34,10 @@ namespace FoodOrderingSystem.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -48,19 +52,71 @@ namespace FoodOrderingSystem.Migrations
                         {
                             Id = 1,
                             Description = "Drinks and refreshments",
+                            ImageUrl = "/images/categories/beverages.png",
                             Name = "Beverages"
                         },
                         new
                         {
                             Id = 2,
                             Description = "Light bites and snacks",
+                            ImageUrl = "/images/categories/snacks.png",
                             Name = "Snacks"
                         },
                         new
                         {
                             Id = 3,
-                            Description = "Hearty meals",
-                            Name = "Main Course"
+                            Description = "Classic & smashed",
+                            ImageUrl = "/images/categories/burgers.png",
+                            Name = "Burgers"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Sushi, ramen & noodles",
+                            ImageUrl = "/images/categories/asian.png",
+                            Name = "Asian"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Artisan & classic",
+                            ImageUrl = "/images/categories/pizza.png",
+                            Name = "Pizza"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Salads, bowls & wraps",
+                            ImageUrl = "/images/categories/healthy.png",
+                            Name = "Healthy"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "Pancakes, eggs & coffee",
+                            ImageUrl = "/images/categories/breakfast.png",
+                            Name = "Breakfast"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "Cakes, ice cream & sweets",
+                            ImageUrl = "/images/categories/desserts.png",
+                            Name = "Desserts"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Description = "Tacos, burritos & nachos",
+                            ImageUrl = "/images/categories/mexican.png",
+                            Name = "Mexican"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Description = "Crispy, wings & grilled",
+                            ImageUrl = "/images/categories/chicken.png",
+                            Name = "Chicken"
                         });
                 });
 

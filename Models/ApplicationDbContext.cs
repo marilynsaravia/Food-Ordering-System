@@ -32,9 +32,16 @@ namespace FoodOrderingSystem.Models
 
             //Seed inital data
             modelBuilder.Entity<Category>().HasData(
-                new Category { Id = 1, Name = "Beverages", Description = "Drinks and refreshments" },
-                new Category { Id = 2, Name = "Snacks", Description = "Light bites and snacks" },
-                new Category { Id = 3, Name = "Main Course", Description = "Hearty meals" }
+                new Category { Id = 1, Name = "Beverages", Description = "Drinks and refreshments", ImageUrl = "/images/categories/beverages.png" },
+                new Category { Id = 2, Name = "Snacks", Description = "Light bites and snacks", ImageUrl = "/images/categories/snacks.png" },
+                new Category { Id = 3, Name = "Burgers", Description = "Classic & smashed", ImageUrl = "/images/categories/burgers.png" },
+                new Category { Id = 4, Name = "Asian", Description = "Sushi, ramen & noodles", ImageUrl = "/images/categories/asian.png" },
+                new Category { Id = 5, Name = "Pizza", Description = "Artisan & classic", ImageUrl = "/images/categories/pizza.png" },
+                new Category { Id = 6, Name = "Healthy", Description = "Salads, bowls & wraps", ImageUrl = "/images/categories/healthy.png" },
+                new Category { Id = 7, Name = "Breakfast", Description = "Pancakes, eggs & coffee", ImageUrl = "/images/categories/breakfast.png" },
+                new Category { Id = 8, Name = "Desserts", Description = "Cakes, ice cream & sweets", ImageUrl = "/images/categories/desserts.png" },
+                new Category { Id = 9, Name = "Mexican", Description = "Tacos, burritos & nachos", ImageUrl = "/images/categories/mexican.png" },
+                new Category { Id = 10, Name = "Chicken", Description = "Crispy, wings & grilled", ImageUrl = "/images/categories/chicken.png" }
             );
 
             modelBuilder.Entity<FoodItem>().HasData(

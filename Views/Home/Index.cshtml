@@ -62,19 +62,27 @@
                 <p class="text-muted mb-0">Find what you're craving faster.</p>
             </div>
             <a asp-controller="Menu" asp-action="Index" class="text-decoration-none fw-semibold foodery-link">
-                See all →
+                See all &rarr;
             </a>
         </div>
 
         <div class="foodery-categories-grid">
             @foreach (var category in categories)
             {
+                var hasImage = !string.IsNullOrWhiteSpace(category.ImageUrl);
+
                 <a asp-controller="Menu"
                    asp-action="Index"
                    asp-route-categoryId="@category.Id"
                    class="foodery-category-card">
-                    <div class="foodery-category-img-wrap foodery-category-placeholder">
-                        <span>@category.Name.Substring(0, 1).ToUpper()</span>
+                    <div class="foodery-category-img-wrap @(hasImage ? "" : "foodery-category-placeholder")">
+                        @if (hasImage)
+                        {
+                            <img src="@Url.Content(category.ImageUrl)"
+                                 alt="@category.Name"
+                                 class="foodery-category-img"
+                                 loading="lazy" />
+                        }
                     </div>
                     <h3 class="foodery-category-title">@category.Name</h3>
                 </a>
@@ -82,6 +90,18 @@
         </div>
     </div>
 </section>
+
+<script>
+    document.querySelectorAll('.foodery-category-img').forEach(function (img) {
+        img.addEventListener('error', function () {
+            var wrap = img.closest('.foodery-category-img-wrap');
+            if (wrap) {
+                wrap.classList.add('foodery-category-placeholder');
+            }
+            img.remove();
+        }, { once: true });
+    });
+</script>
 
 <section class="foodery-reviews-section py-5">
     <div class="container">
