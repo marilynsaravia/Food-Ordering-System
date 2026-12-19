@@ -15,6 +15,7 @@ namespace FoodOrderingSystem.Controllers
         public IActionResult Index()
         {
             var footiems = context.FoodItems.Where(f => f.IsAvailable).Take(6).ToList();
+            ViewBag.Categories = context.Categories.ToList();
             return View(footiems);
         }
 
