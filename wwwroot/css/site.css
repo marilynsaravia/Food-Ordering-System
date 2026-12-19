@@ -187,6 +187,53 @@ body {
     overflow: hidden;
 }
 
+
+/* Reviews */
+
+.foodery-reviews-section {
+    background-color: #f8f9fa;
+}
+
+.foodery-rating-summary {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+}
+
+.foodery-review-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(10, 17, 36, 0.04);
+}
+
+.foodery-review-stars {
+    color: #F59E0B;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+.foodery-review-quote {
+    color: #374151;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+}
+
+.foodery-review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+}
+
+
 /* Login */
 
 .login-banner {
@@ -241,6 +288,7 @@ body {
     color: #fff !important;
     box-shadow: 0 0 0 0.2rem rgba(234, 4, 78, 0.2);
 }
+
 
 /* Register */
 
