@@ -637,3 +637,20 @@ body {
         border-color: #dc3545;
         color: #ffffff;
     }
+
+/* Statuses Order */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.status-pending { background-color: #f1f1f1; color: #616161; }
+.status-confirmed { background-color: #d3edff; color: #07334e; }
+.status-preparing {background-color: #feec7a;color: #544100;}
+.status-outfordelivery {background-color: #ffd6a5;color: #6b440c;}
+.status-delivered {background-color: #afffc0;color: #024a3f;}
+.status-cancelled {background-color: #ffd2db;color: #76041d;}

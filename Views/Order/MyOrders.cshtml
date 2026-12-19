@@ -98,12 +98,12 @@
             {
                 var badgeClass = order.Status switch
                 {
-                    "Pending" => "badge bg-warning text-dark",
-                    "Confirmed" => "badge bg-primary",
-                    "Preparing" => "badge bg-info text-dark",
-                    "OutForDelivery" => "badge bg-secondary",
-                    "Delivered" => "badge bg-success",
-                    "Cancelled" => "badge bg-danger",
+                    "Pending" => "badge-status status-pending",
+                    "Confirmed" => "badge-status status-confirmed",
+                    "Preparing" => "badge-status status-preparing",
+                    "OutForDelivery" => "badge-status status-outfordelivery",
+                    "Delivered" => "badge-status status-delivered",
+                    "Cancelled" => "badge-status status-cancelled",
                     _ => "badge bg-light text-dark"
                 };
 
@@ -113,7 +113,7 @@
                     <div class="card border-0 shadow-sm h-100 foodery-order-card">
                         <div class="card-header bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
                             <span class="fw-bold fs-6 text-dark">Order #@order.Id</span>
-                            <span class="@badgeClass rounded-pill px-3 py-2">@statusLabel</span>
+                            <span class="@badgeClass">@statusLabel</span>
                         </div>
 
                         <div class="card-body px-4 py-3 d-flex flex-column">
