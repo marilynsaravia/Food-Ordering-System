@@ -2,65 +2,75 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="container-fluid my-4">
-    <h2 class="mb-4"<i class="bi bi-speedometer2"></i>Admin Dashboard</h2>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h6 class="card-title">Total Orders</h6>
-                            <h2>@ViewBag.TotalOrders</h2>
-                        </div>
-                        <i class="bi bi-cart-check display-4"></i>
+<div class="container my-5">
+    <div class="container-xxl">
+        <!-- Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">
+                    <i class="bi bi-speedometer2 me-2 foodery-accent-icon"></i>Admin Dashboard
+                </h2>
+                <p class="text-muted mb-0">Overview of your orders, users, and menu items.</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="foodery-card p-4 d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Total Orders</div>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalOrders</h2>
                     </div>
+                    <span class="foodery-icon-badge" style="background: var(--foodery-accent-soft); color: var(--foodery-primary);">
+                        <i class="bi bi-cart-check"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="foodery-card p-4 d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Total Users</div>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalUsers</h2>
+                    </div>
+                    <span class="foodery-icon-badge status-delivered">
+                        <i class="bi bi-people"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="foodery-card p-4 d-flex justify-content-between align-items-center h-100">
+                    <div>
+                        <div class="text-muted small fw-semibold text-uppercase mb-1">Menu Items</div>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalItems</h2>
+                    </div>
+                    <span class="foodery-icon-badge status-confirmed">
+                        <i class="bi bi-menu-button-wide"></i>
+                    </span>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h6 class="card-title">Total Users</h6>
-                            <h2>@ViewBag.TotalUsers</h2>
-                        </div>
-                        <i class="bi bi-people display-4"></i>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-md-6 col-lg-5">
+                <div class="foodery-card">
+                    <div class="px-4 py-3 border-bottom bg-white">
+                        <h5 class="mb-0 fw-semibold">
+                            <i class="bi bi-lightning-charge me-2 foodery-accent-icon"></i>Quick Actions
+                        </h5>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-4">
-            <div class="card bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h6 class="card-title">Menu Items</h6>
-                            <h2>@ViewBag.TotalItems</h2>
-                        </div>
-                        <i class="bi bi-menu-button-wide display-4"></i>
+                    <div class="p-4 d-grid gap-2">
+                        <a href="/Admin/ManageMenu" class="btn foodery-btn-primary py-2">
+                            <i class="bi bi-menu-up me-2"></i>Manage Menu
+                        </a>
+                        <a href="#" class="btn foodery-btn-outline py-2">
+                            <i class="bi bi-list-check me-2"></i>View Orders
+                        </a>
+                        <a href="/" class="btn foodery-btn-outline py-2">
+                            <i class="bi bi-shop me-2"></i>View Site
+                        </a>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row mt-4">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header">
-                    <h5>Quick Actions</h5>
-                </div>
-                <div class="card-body">
-                    <a href="#" class="btn btn-ouline-primary w-100 mb-2">
-                        <i class="bi bi-menu-up"></i>Manage Menu
-                    </a>
-                    <a href="#" class="btn btn-ouline-success w-100 mb-2">
-                        <i class="bi bi-list-check"></i>View Orders
-                    </a>
-                    <a href="#" class="btn btn-ouline-secondary w-100 mb-2">
-                        <i class="bi bi-shp"></i>View Site
-                    </a>
                 </div>
             </div>
         </div>
