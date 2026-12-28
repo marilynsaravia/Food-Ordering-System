@@ -29,30 +29,55 @@
     </div>
 </div>
 
-<div class="container my-5">
-    <h2 class="text-center mb-4">Featured Items</h2>
-    <div class="row">
-        @foreach (var item in Model)
-        {
-            <div class="col-md-4 mb-4">
-                <div class="card food-card h-100 shadow">
-                    <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height:200px; object-fit:cover">
-                    <div class="card-body">
-                        <h5 class="card-title">@item.Name</h5>
-                        <p class="card-text">@item.Description</p>
-                        <p class="card-text"><strong>$@item.Price.ToString("0.00")</strong></p>
-                        <form action="/Order/AddToCart" method="get" class="d-inline">
+<section class="foodery-featured-section py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 fw-bold mb-1 text-dark">Featured Items</h2>
+            <a href="/Menu" class="foodery-see-all">
+                See all <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="foodery-featured-grid">
+            @foreach (var item in Model.Take(10))
+            {
+                <article class="foodery-featured-card">
+                    <div class="foodery-featured-media">
+                        <img src="@item.ImageUrl"
+                             alt="@item.Name"
+                             class="foodery-featured-img"
+                             onerror="this.src='/images/placeholder-food.jpg'" />
+
+                        <form asp-controller="Order" asp-action="AddToCart" method="get" class="foodery-quick-add-form">
                             <input type="hidden" name="foodItemId" value="@item.Id" />
-                            <button type="submit" class="btn btn-primary vtn-sm">
-                                <i class="bi bi-cart-plus"></i> Add
+                            <button type="submit"
+                                    class="foodery-quick-add-btn"
+                                    title="Add @item.Name to cart"
+                                    aria-label="Add @item.Name to cart"
+                                @(item.IsAvailable ? null : "disabled")>
+                                <i class="bi bi-plus-lg"></i>
                             </button>
                         </form>
                     </div>
-                </div>
-            </div>
-        }
+
+                    <div class="foodery-featured-price">
+                        $@item.Price.ToString("0.00")
+                    </div>
+
+                    <h3 class="foodery-featured-title" title="@item.Name">
+                        @item.Name
+                    </h3>
+
+                    <div class="foodery-featured-stock @(item.IsAvailable ? "is-available" : "is-unavailable")">
+                        <span class="foodery-stock-dot"></span>
+                        @(item.IsAvailable ? "Available now" : "Unavailable")
+                    </div>
+                </article>
+            }
+        </div>
     </div>
-</div>
+</section>
+
 
 <section class="foodery-categories-section py-5">
     <div class="container">

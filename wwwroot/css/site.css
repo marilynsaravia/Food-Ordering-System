@@ -3,7 +3,7 @@
     --foodery-primary-dark: #c80342;
     --foodery-accent: #f47296;
     --foodery-accent-soft: rgba(244, 114, 150, 0.16);
-    --foodery-bg: #fdf6f5;
+    --foodery-bg: #f8f9fa;
     --foodery-surface: #ffffff;
     --foodery-surface-alt: #f8f9fa;
     --foodery-border: #e5e7eb;
@@ -220,7 +220,6 @@ body {
     }
 
 .section-title-brush {
-    font-family: 'Caveat Brush', cursive;
     font-size: 2.6rem;
     color: #1f1212;
 }
@@ -238,6 +237,142 @@ body {
     border-radius: var(--foodery-radius-card);
     overflow: hidden;
 }
+
+/* Featured Items Grid */
+
+.foodery-see-all {
+    color: var(--foodery-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .foodery-see-all:hover {
+        color: var(--foodery-primary-dark);
+        text-decoration: underline;
+    }
+
+.foodery-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.foodery-featured-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.foodery-featured-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--foodery-radius-sm);
+    background-color: var(--foodery-surface-alt);
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+}
+
+.foodery-featured-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.foodery-featured-card:hover .foodery-featured-img {
+    transform: scale(1.03);
+}
+
+.foodery-quick-add-form {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    margin: 0;
+}
+
+.foodery-quick-add-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--foodery-border);
+    background-color: var(--foodery-surface);
+    color: var(--foodery-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(10, 17, 36, 0.12);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+    .foodery-quick-add-btn:hover:not(:disabled) {
+        background-color: var(--foodery-primary);
+        border-color: var(--foodery-primary);
+        color: #fff;
+        transform: scale(1.05);
+    }
+
+.foodery-featured-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--foodery-text);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+}
+
+.foodery-featured-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.15rem;
+}
+
+.foodery-featured-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+    .foodery-featured-stock.is-available {
+        color: #15803d;
+    }
+
+        .foodery-featured-stock.is-available .foodery-stock-dot {
+            background-color: #16a34a;
+        }
+
+    .foodery-featured-stock.is-unavailable {
+        color: var(--foodery-muted);
+    }
+
+        .foodery-featured-stock.is-unavailable .foodery-stock-dot {
+            background-color: #9ca3af;
+        }
+
+.foodery-stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1199.98px) {
+    .foodery-featured-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .foodery-featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
 
 /* Categories */
 
