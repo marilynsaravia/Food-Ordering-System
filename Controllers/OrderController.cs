@@ -34,6 +34,7 @@ namespace FoodOrderingSystem.Controllers
                     ImageUrl = foodItem.ImageUrl
                 });
             }
+
             SaveCart(cart);
             return RedirectToAction("Cart");
         }
@@ -48,6 +49,7 @@ namespace FoodOrderingSystem.Controllers
         private void SaveCart(List<CartItem> cart)
         {
             HttpContext.Session.SetString("Cart", JsonConvert.SerializeObject(cart));
+            HttpContext.Session.SetInt32("CartCount", cart.Sum(c => c.Quantity));
         }
 
         public IActionResult Cart()

@@ -124,6 +124,14 @@ body {
             background-color: rgba(255, 255, 255, 0.14);
         }
 
+    .navbar-custom .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.45);
+    }
+
+        .navbar-custom .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+        }
+
     .navbar-custom .btn-register-pill {
         border: 1px solid rgba(255, 255, 255, 0.55);
         border-radius: 999px;
@@ -141,15 +149,17 @@ body {
         }
 
     .navbar-custom .cart-badge {
-        position: absolute;
-        top: 0;
-        right: -4px;
+        position: static;
+        margin-left: 2px;
+        transform: translateY(-6px);
+        top: 2px;
+        right: 0;
         background-color: var(--foodery-accent);
         color: #fff;
-        border-radius: 50%;
-        min-width: 17px;
-        height: 17px;
-        padding: 0 4px;
+        border-radius: 999px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
         font-size: 0.65rem;
         font-weight: 700;
         display: inline-flex;
@@ -157,6 +167,101 @@ body {
         justify-content: center;
         line-height: 1;
     }
+
+@media (max-width: 991.98px) {
+    .navbar-custom .nav-link {
+        width: 100%;
+    }
+
+    .navbar-custom .btn-register-pill {
+        display: inline-block;
+        margin-top: 0.25rem;
+    }
+}
+
+/* Navbar Dropdown (Desktop & Mobile) */
+.navbar-custom .foodery-user-toggle {
+    color: #f8fafc;
+}
+
+    .navbar-custom .foodery-user-toggle::after {
+        display: none;
+    }
+
+.navbar-custom .foodery-chevron {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+}
+
+.navbar-custom .foodery-user-toggle[aria-expanded="true"] .foodery-chevron {
+    transform: rotate(90deg);
+}
+
+.navbar-custom .dropdown-menu {
+    background-color: var(--foodery-primary);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 0.35rem;
+    margin-top: 0.85rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    min-width: 210px;
+}
+
+    .navbar-custom .dropdown-menu > li + li {
+        margin-top: 0.85rem;
+    }
+
+.navbar-custom .dropdown-item {
+    color: #f8fafc;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .navbar-custom .dropdown-item:hover,
+    .navbar-custom .dropdown-item:focus {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #fff;
+    }
+
+.navbar-custom .dropdown-divider {
+    border-top-color: rgba(255, 255, 255, 0.22);
+    margin: 0.35rem 0;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-custom .navbar-nav > .nav-item + .nav-item {
+        margin-top: 0.85rem;
+    }
+
+    .navbar-custom .dropdown-menu {
+        position: static !important;
+        float: none;
+        transform: none !important;
+        width: 100%;
+        margin-top: 0.85rem;
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .navbar-custom .dropdown-item {
+        padding: 0.55rem 0.85rem;
+        border-radius: 8px;
+    }
+
+    .navbar-custom .dropdown-divider {
+        margin: 0.35rem 0.85rem;
+    }
+}
 
 /* Hero Section */
 
