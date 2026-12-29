@@ -504,6 +504,71 @@ body {
     font-size: 0.875rem;
 }
 
+
+/* Menu Category Pills & Meta */
+
+.foodery-menu-cat-btn {
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+    font-weight: 600;
+    border: 1px solid var(--foodery-border);
+    background-color: var(--foodery-surface);
+    color: var(--foodery-text);
+    transition: all 0.15s ease;
+}
+
+    .foodery-menu-cat-btn:hover {
+        border-color: var(--foodery-primary);
+        color: var(--foodery-primary);
+    }
+
+    .foodery-menu-cat-btn.is-active {
+        background-color: var(--foodery-primary);
+        border-color: var(--foodery-primary);
+        color: #fff;
+    }
+
+.foodery-menu-cat-btn--img {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 92px;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--foodery-radius-sm);
+    text-decoration: none;
+}
+
+.foodery-menu-cat-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+}
+
+.foodery-menu-cat-btn--img.is-active {
+    background-color: var(--foodery-primary);
+    border-color: var(--foodery-primary);
+    color: #fff;
+}
+.foodery-featured-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.foodery-menu-cat-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--foodery-muted);
+    background-color: var(--foodery-surface-alt);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
 /* Login & Register */
 
 .login-banner {
